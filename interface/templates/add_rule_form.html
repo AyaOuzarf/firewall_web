@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter une règle pare-feu</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 2rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input, select {
+      padding: 0.5rem;
+      width: 300px;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+    }
+     a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #007BFF;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Ajouter une règle pare-feu</h2>
+
+  {% if message %}
+    <div style="margin-top: 1rem; padding: 1rem; border: 1px solid #ccc; background: #eef;">
+      {{ message|safe }}
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <label>Adresse IP :</label>
+    <input type="text" name="ip" placeholder="192.168.1.5" required>
+
+    <label>Port :</label>
+    <input type="text" name="port" placeholder="22" required>
+
+    <label>Action :</label>
+    <select name="action" required>
+      <option value="ACCEPT">ACCEPT</option>
+      <option value="DROP">DROP</option>
+      <option value="REJECT">REJECT</option>
+    </select>
+
+    <br>
+    <button type="submit">Ajouter la règle</button>
+  </form>
+  <a href="/">⬅ Retour à l'accueil</a>
+</body>
+</html>
