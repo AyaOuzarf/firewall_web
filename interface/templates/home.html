@@ -41,6 +41,10 @@
     <a href="/reset/">🔄 Réinitialiser</a>
     <a href="/save/">💾 Sauvegarder</a>
     <a href="/restore/">♻️ Restaurer</a>
+    <a href="/logs/" class="btn btn-warning">🔍 Voir les Logs Temps Réel</a>
+
+<a href="{% url 'logs_chart' %}" class="btn btn-outline-info">📊 Statistiques Pare-feu</a>
+
 
   </div>
   {% if user.is_authenticated %}

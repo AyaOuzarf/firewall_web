@@ -14,4 +14,13 @@ urlpatterns = [
     path('restore/', views.restore_rules, name='restore'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+
+    path('logs/', views.logs_page, name='logs_page'),
+    path('get-logs/', views.get_logs, name='get_logs'),
+
+    
+    path('logs-chart/', views.logs_chart, name='logs_chart'),
+    path('logs-chart/data/', views.logs_chart_data, name='logs_chart_data'),
+    
+
 ]

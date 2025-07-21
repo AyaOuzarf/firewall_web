@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🛡️ Journaux d'activités - Firewall</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      white-space: pre-wrap; /* pour que les lignes longues passent à la ligne */
+      height: 400px;
+      overflow-y: scroll;
+      border-radius: 6px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #logOutput {
+      font-size: 14px;
+    }
+  </style>
+
+  <script>
+    // Fonction qui va récupérer les logs du backend
+    function fetchLogs() {
+      fetch('/get-logs/')
+        .then(response => response.json())       // convertir la réponse en JSON
+        .then(data => {
+          // Afficher les logs ligne par ligne dans la balise <pre>
+          document.getElementById("logOutput").innerText = data.logs.join("\n");
+        })
+        .catch(error => {
+          // En cas d'erreur de réseau ou serveur
+          document.getElementById("logOutput").innerText = "Erreur lors du chargement des logs.";
+        });
+    }
+
+    // Appel toutes les 3 secondes pour mise à jour automatique
+    setInterval(fetchLogs, 3000);
+
+    // Appel immédiat au chargement de la page
+    window.onload = fetchLogs;
+  </script>
+</head>
+
+<body>
+  <h2>📝 Journaux des activités IDS</h2>
+
+  <!-- Zone d'affichage des logs -->
+  <pre id="logOutput">Chargement des logs en cours...</pre>
+
+  <a href="/">⬅ Retour à l'accueil</a>
+</body>
+</html>
